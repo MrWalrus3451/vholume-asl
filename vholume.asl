@@ -10,7 +10,7 @@ init {
 
     int version = memory.ReadValue<int>(ptr + 0x08);
     int size = memory.ReadValue<int>(ptr + 0x0C);
-    if (version != 1 || size != 160)
+    if ((version != 1 || size != 160) && (version != 2 || size != 176))
         throw new Exception("Unsupported telemetry layout: v" + version + " size " + size);
 
     print("[VHOLUME] block at 0x" + ptr.ToString("X"));
